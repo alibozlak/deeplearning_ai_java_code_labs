@@ -15,14 +15,14 @@ $$
 int n = featureSize = weightCount;
 
 for (int t = 0; t < trainingStepCount; t++){
-    double[] allNew_dJ_dParameter = getAll_dJ_dParameter(logisticRegressionModel, featureMatrix, targets);
+    double[] all_dJ_dParameter = getAll_dJ_dParameter(logisticRegressionModel, featureMatrix, targets);
 
 
     Double[] newWeights = new Double[n];
-    Double newBias = logisticRegressionModel.getLinearRegressionPart().getBias() - learningRate * allNew_dJ_dParameter[n];
+    Double newBias = logisticRegressionModel.getLinearRegressionPart().getBias() - learningRate * all_dJ_dParameter[n];
     for (int j = 0; j < n; j++){
         Double previous_wj = logisticRegressionModel.getLinearRegressionPart().getWeights()[j];
-        newWeights[j] = previous_wj -  learningRate * allNew_dJ_dParameter[j];
+        newWeights[j] = previous_wj -  learningRate * all_dJ_dParameter[j];
     }
 
     logisticRegressionModel.getLinearRegressionPart().updateWeights(newWeights);
