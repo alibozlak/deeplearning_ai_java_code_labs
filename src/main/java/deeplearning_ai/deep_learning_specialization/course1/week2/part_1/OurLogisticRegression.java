@@ -61,20 +61,34 @@ public class OurLogisticRegression implements LogisticRegression {
     public double dw_j(int jThFeature, Double[] sampleFeatureVector) {
         double dz_dwj = this.linearRegressionPart.dw_j(jThFeature, sampleFeatureVector);
 
-        Double z = this.linearRegressionPart.apply(sampleFeatureVector);
+        Double z = this.getZ(sampleFeatureVector);
         double dSigmoid_dz = this.sigmoidFunction.calculateDerivative(z);
         
         return dSigmoid_dz*dz_dwj;
     }
 
+    private Double getZ(Double[] sampleFeatureVector) {
+        return this.linearRegressionPart.apply(sampleFeatureVector);
+    }
+
     @Override
     public Double apply(Double[] aSampleFeatureVector) {
-        Double z = this.linearRegressionPart.apply(aSampleFeatureVector);
+        Double z = this.getZ(aSampleFeatureVector);
         return this.sigmoidFunction.apply(z);
     }
 
     @Override
     public SigmoidFunction getSigmoidFunction() {
         return this.sigmoidFunction;
+    }
+
+    @Override
+    public double db(Double[] sampleFeatureVector) {
+        double dz_db = this.linearRegressionPart.db(sampleFeatureVector);
+
+        Double z = this.getZ(sampleFeatureVector);
+        double dSigmoid_dz = this.sigmoidFunction.calculateDerivative(z);
+
+        return dSigmoid_dz*dz_db;
     }
 }

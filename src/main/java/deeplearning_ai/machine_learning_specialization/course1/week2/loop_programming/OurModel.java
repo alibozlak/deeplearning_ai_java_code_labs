@@ -54,5 +54,10 @@ public class OurModel implements MultivariableFunction {
     public double dw_j(int jThFeature, Double[] sampleFeatureVector) {
         return sampleFeatureVector[jThFeature];
     }
+
+    @Override
+    public double db(Double[] sampleFeatureVector) {
+        return 1.0;
+    }
     
 }

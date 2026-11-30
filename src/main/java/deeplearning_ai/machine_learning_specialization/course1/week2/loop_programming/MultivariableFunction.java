@@ -16,4 +16,6 @@ public interface MultivariableFunction extends Function<Double[], Double> {
      * @return <b>df/dw_j</b>
      */
     double dw_j(int jThFeature, Double[] sampleFeatureVector);
+
+    double db(Double[] sampleFeatureVector);
 }
