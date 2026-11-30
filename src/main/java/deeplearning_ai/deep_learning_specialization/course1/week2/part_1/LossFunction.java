@@ -10,4 +10,21 @@ public interface LossFunction {
      * @return dL/d_yHat = dL/dPrediction
      */
     double dL_dPrediction(Double prediction, Double realTarget);
+
+    /**
+     * Method applies <b>Chain Rule</b>.
+     * 
+     * @return All dL/dwj
+     */
+    double[] getAll_dL_dwj(
+        LogisticRegression logisticRegression,
+        Double[] aSampleFeatureVector,
+        Double realTarget
+    );
+
+    double dL_db(
+        LogisticRegression logisticRegression,
+        Double[] aSampleFeatureVector,
+        Double realTarget
+    );
 }
