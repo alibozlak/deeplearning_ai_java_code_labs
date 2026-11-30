@@ -2,10 +2,14 @@
 
 #### Same logic with previous notebooks. 
 
-$ new\ w_j =\ w_j -\ learningRate\cdot \frac{dJ(\vec{w},b)}{dw_j} $<br>
+$$ 
+new\ w_j =\ w_j -\ learningRate\cdot \frac{dJ(\vec{w},b)}{dw_j} 
+$$ 
 
-$ new\ b   =\ b   -\ learningRate\cdot \frac{dJ(\vec{w},b)}{db} $<br><br>
-
+$$ 
+new\ b   =\ b   -\ learningRate\cdot \frac{dJ(\vec{w},b)}{db} 
+$$ 
+<br><br>
 
 ```java
 int n = featureSize = weightCount;
