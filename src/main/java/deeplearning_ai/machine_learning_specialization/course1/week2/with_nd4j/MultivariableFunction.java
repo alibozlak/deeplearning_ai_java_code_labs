@@ -12,5 +12,10 @@ public interface MultivariableFunction extends Function<INDArray, Double> {
     void updateWeights(INDArray newWeights);
     void updateBias(double newBias);
 
+    /**
+     * 
+     * @param datasetFeatureMatrix Should be <b>m x n</b> dimension. (m = dataset sample size, n = feature count)
+     * @return a <b>IR^m</b> vector 
+     */
     INDArray applyAll(INDArray datasetFeatureMatrix);
 }
