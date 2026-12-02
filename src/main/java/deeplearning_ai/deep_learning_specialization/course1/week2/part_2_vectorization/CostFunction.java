@@ -16,4 +16,22 @@ public interface CostFunction {
         INDArray datasetFeatureMatrix,
         INDArray targets
     );
+
+    INDArray dJ_dw_vector(
+        LogisticRegression logisticRegression,
+        INDArray datasetFeatureMatrix,
+        INDArray targets
+    );
+
+    double dJ_db(
+        LogisticRegression logisticRegression,
+        INDArray datasetFeatureMatrix,
+        INDArray targets
+    );
+
+    double calculateCost(
+        LogisticRegression logisticRegression,
+        INDArray datasetFeatureMatrix,
+        INDArray targets
+    );
 }
