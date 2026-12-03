@@ -26,7 +26,7 @@ public class ModelTrainer {
             logisticRegression.getLinearRegressionPart().updateBias(newBias);
 
             if (loopIndex % 500 == 0)
-                System.out.printf("J = %f  (%d . train step)\n", 
+                System.out.printf("J = %f  (%d . training step)\n", 
                     costFunction.calculateCost(logisticRegression, datasetFeatureMatrix, datasetTargets),
                     loopIndex + 1
                 );
