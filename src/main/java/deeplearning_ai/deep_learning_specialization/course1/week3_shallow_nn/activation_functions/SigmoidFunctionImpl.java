@@ -32,4 +32,9 @@ public class SigmoidFunctionImpl implements SigmoidFunction {
         Transforms.pow(uMatrix, 2, false);
         return expZMatrix.divi(uMatrix);
     }
+
+    @Override
+    public String getName() {
+        return "Sigmoid";
+    }
 }

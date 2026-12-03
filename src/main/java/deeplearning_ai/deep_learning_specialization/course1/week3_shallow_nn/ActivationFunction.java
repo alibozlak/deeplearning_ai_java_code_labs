@@ -11,4 +11,6 @@ public interface ActivationFunction extends Function<INDArray, INDArray> {
      * @return Has been returns <b>(Layer's_Neuron_Count x Sample_count) dimension matrix</b>
      */
     INDArray dLayerOutput_dz(INDArray zMatrix);
+
+    String getName();
 }
