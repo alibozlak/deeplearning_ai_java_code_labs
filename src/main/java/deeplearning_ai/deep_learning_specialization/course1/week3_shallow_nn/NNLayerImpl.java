@@ -59,6 +59,18 @@ public class NNLayerImpl implements NNLayer {
         this.activationFunction = newActivationFunction;
     }
 
+    @Override 
+    public String toString() {
+        int weightMatrixColumnCount = this.weightMatrix.columns();
+        int weightMatrixRowCount = this.weightMatrix.rows();
+        String activationFunctionName = this.activationFunction.getName();
+
+        String layerString = String.format("{weight_matrix : (%d x %d) dimension, bias_matrix : (%d x %d) dimension, activation_func : %s}", 
+            weightMatrixRowCount, weightMatrixColumnCount, weightMatrixColumnCount, 1, activationFunctionName
+        );
+        return layerString;
+    }
+
     public void validateNewWeightMatrixDimension(INDArray newWeightMatrix){
         int weightMatrixColumnCount = this.weightMatrix.columns();
         int weightMatrixRowCount = this.weightMatrix.rows();
