@@ -5,14 +5,12 @@ import org.nd4j.linalg.ops.transforms.Transforms;
 
 public class SigmoidFunctionImpl implements SigmoidFunction {
 
-    private static SigmoidFunction sigmoidFunction;
+    private static final SigmoidFunction INSTANCE = new SigmoidFunctionImpl();
 
     private SigmoidFunctionImpl(){}
 
     public static SigmoidFunction create(){
-        if (sigmoidFunction == null)
-            sigmoidFunction = new SigmoidFunctionImpl();
-        return sigmoidFunction;
+        return INSTANCE;
     }
 
     @Override
@@ -26,15 +24,20 @@ public class SigmoidFunctionImpl implements SigmoidFunction {
 
     @Override
     public INDArray dLayerOutput_dz(INDArray zMatrix) {
-        INDArray expZMatrix = Transforms.exp(zMatrix, true);
-        INDArray uMatrix = expZMatrix.add(1);
-
-        Transforms.pow(uMatrix, 2, false);
-        return expZMatrix.divi(uMatrix);
+        INDArray sigmoidOutputMatrix = this.apply(zMatrix);
+        return this.dLayerOutput_dz_with_outputMatrix(sigmoidOutputMatrix);
     }
 
     @Override
     public String getName() {
         return "Sigmoid";
+    }
+
+    @Override
+    public INDArray dLayerOutput_dz_with_outputMatrix(INDArray layerOutputMatrix) {
+        INDArray oneMinusOutputMatrix = layerOutputMatrix.mul(-1).addi(1);
+        oneMinusOutputMatrix.muli(layerOutputMatrix);
+        
+        return oneMinusOutputMatrix;
     }
 }

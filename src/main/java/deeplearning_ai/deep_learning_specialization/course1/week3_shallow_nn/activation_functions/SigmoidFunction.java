@@ -2,5 +2,5 @@ package deeplearning_ai.deep_learning_specialization.course1.week3_shallow_nn.ac
 
 import deeplearning_ai.deep_learning_specialization.course1.week3_shallow_nn.ActivationFunction;
 
-public interface SigmoidFunction extends ActivationFunction {
+public interface SigmoidFunction extends ActivationFunction, CanDerivativeWithOutputMatrix {
 }
