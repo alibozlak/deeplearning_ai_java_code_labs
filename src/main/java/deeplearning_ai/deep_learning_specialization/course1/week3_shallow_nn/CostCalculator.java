@@ -10,4 +10,9 @@ public interface CostCalculator {
         INDArray labelMatrix
     );
 
+    float dJ_dyHat(
+        INDArray nnPredictionMatrix,
+        INDArray targetMatrix
+    );
+
 }
