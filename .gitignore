@@ -1,6 +1,9 @@
 # VS Code settings : 
 .vscode/
 
+# IDEA settings : 
+.idea/ 
+
 # Out Directory :
 target/
 

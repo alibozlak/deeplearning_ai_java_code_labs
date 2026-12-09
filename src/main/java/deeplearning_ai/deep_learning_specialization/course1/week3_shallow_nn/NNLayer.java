@@ -23,4 +23,18 @@ public interface NNLayer extends Function<INDArray, INDArray> {
 
     ActivationFunction getActivationFunction();
     void changeActivationFunction(ActivationFunction newActivationFunction);
+
+    /**
+     * 
+     * @param layerInputMatrix Should be <b>(previous_layer_neuron_count x sample_count) dimension matrix</b>
+     * @return <b>(this_layers_neuron_count x previous_layers_neuron_count) dimension matrix</b>
+     */
+    INDArray dLayerOutputMatrix_dLayerInputMatrix(INDArray layerInputMatrix);
+
+    /**
+     * 
+     * @param layerInputMatrix Should be <b>(previous_layer_neuron_count x sample_count) dimension matrix</b>
+     * @return <b>(this_layers_neuron_count x previous_layers_neuron_count) dimension matrix</b>
+     */
+    INDArray dLayerOutputMatrix_dW(INDArray layerInputMatrix);
 }

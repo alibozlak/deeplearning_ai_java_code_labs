@@ -89,4 +89,21 @@ public class NNLayerImpl implements NNLayer {
         if (newBiasMatrix.columns() != 1)
             throw new RuntimeException("New bias matrix column count is not 1 !!");
     }
+
+    @Override
+    public INDArray dLayerOutputMatrix_dLayerInputMatrix(INDArray layerInputMatrix) {
+        INDArray dLayerOutputDzMatrix = this.dLayerOutput_dz(layerInputMatrix);
+        return dLayerOutputDzMatrix.muli( this.weightMatrix.transpose() );
+    }
+
+    @Override
+    public INDArray dLayerOutputMatrix_dW(INDArray layerInputMatrix) {
+        INDArray dLayerOutputDzMatrix = this.dLayerOutput_dz(layerInputMatrix);
+        return dLayerOutputDzMatrix.mmul( layerInputMatrix.transpose() );
+    }
+
+    private INDArray dLayerOutput_dz(INDArray layerInputMatrix) {
+        INDArray zMatrix = LayerAffinPart.applyForwardPass(this.weightMatrix, this.biasMatrix, layerInputMatrix);
+        return this.activationFunction.dLayerOutput_dz(zMatrix);
+    }
 }
